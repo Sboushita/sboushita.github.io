@@ -14,7 +14,7 @@ const featured=["01","04","07","10","11","15"];
 if(cats.includes(initialFilter)){filter=initialFilter;expanded=true;}
 
 // Authentic photo assets: retain existing visual until a local image loads.
-const photoMap={"10":"olympic-visit.webp"};
+const photoMap={"10":"olympic-visit.webp?v=12"};
 function attachPhoto(el,file,fr,en){
  if(!el||el.querySelector("img.real-photo")||el.dataset.loadingPhoto)return;
  el.dataset.loadingPhoto="1";
@@ -23,7 +23,7 @@ function attachPhoto(el,file,fr,en){
  img.addEventListener("error",()=>delete el.dataset.loadingPhoto,{once:true});
  img.src=file;
 }
-const orgLogos={"easyGym":"easygym-vector-logo.png","PureBreeze":"Logo_monogramme_principal.png","Fédération Française de Squash":"https://commons.wikimedia.org/wiki/Special:FilePath/LOGO_FFSQUASH_2018.jpg","Comité National Olympique Marocain":"https://cnom.org.ma/sites/default/files/inline-images/Logo_CNOM_0_0.png","Sports Management School":"https://static.wixstatic.com/media/2565f3_65f94f02075f4db0bdc362c7d01c7720~mv2.png","Université Paris Nanterre":"https://upload.wikimedia.org/wikipedia/commons/a/a3/Logo_Universit%C3%A9_Paris-Nanterre.svg","Institut Royal de Formation des Cadres":"https://www.wadifapublic.ma/logos/57552797-d1a0-499f-b233-c826680c9017.png","Institut des Sciences du Sport":"https://www.wadifapublic.ma/logos/9d8dc5b9-b4d5-42e4-8273-d0a0fe4be201.png"};
+const orgLogos={"easyGym":"easygym-vector-logo.png","PureBreeze":"Logo_monogramme_principal.png","Fédération Française de Squash":"logo-ffsquash.webp","Comité National Olympique Marocain":"logo-cnom.webp","Sports Management School":"https://static.wixstatic.com/media/2565f3_65f94f02075f4db0bdc362c7d01c7720~mv2.png","Université Paris Nanterre":"logo-nanterre.webp","Institut Royal de Formation des Cadres":"logo-irfc.webp","Institut des Sciences du Sport":"https://www.wadifapublic.ma/logos/9d8dc5b9-b4d5-42e4-8273-d0a0fe4be201.png"};
 function logos(){
  const targets=[...$$("[data-org]").map(el=>[el.dataset.org,el.querySelector(".org")]),...$$(".degree").map(el=>[el.querySelector("h3+p")?.textContent,el.querySelector("h3")])];
  targets.forEach(([name,anchor])=>{
