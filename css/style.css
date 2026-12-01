@@ -9,3 +9,22 @@ main,footer{max-width:1500px;margin:auto}section{padding:clamp(65px,8vw,125px) 7
 @media(max-width:850px){.menu{display:block;margin-left:auto}.navlinks{display:none;position:absolute;top:100%;left:0;right:0;background:var(--bg);padding:20px 7%;border-bottom:1px solid var(--line);flex-direction:column;align-items:stretch}.navlinks.open{display:flex}.navlinks a{display:block;padding:8px 0;font-size:.9rem}.hero-grid{grid-template-columns:1fr}.hero-visual{aspect-ratio:16/8;max-height:300px}.hero h1 strong{font-size:clamp(2.5rem,10vw,5.7rem)}.hero h1 span{font-size:clamp(3rem,10vw,5rem)}.hero{min-height:auto}.about-layout,.athletic-layout{grid-template-columns:1fr;gap:25px}.editorial-mark{display:none}.career-summary{grid-template-columns:1fr auto;gap:5px}.career-summary>small{grid-column:1/-1}.career-content{margin:18px 0 0}.degree{grid-template-columns:1fr;gap:8px}}
 @media(max-width:520px){section{padding:60px 6%}.project-grid,.skills-grid{grid-template-columns:1fr}.domain-strip{grid-template-columns:repeat(2,1fr);gap:0 12px}.domain-strip a{font-size:.78rem}.hero-visual{max-height:190px}.hero-visual span{font-size:5rem}footer{flex-wrap:wrap}.buttons .button{width:100%}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* Midnight Prestige — Lavender accent */
+:root{--accent:#A99AF5;--accent-light:#C5BAFF;--accent-line:#a99af545}
+.eyebrow,.brand,.career-summary>small,.degree small:first-child,.skill>small,.clean-list li:before,.toggle:before,.project-cover strong,.skill a,.project-body summary{color:var(--accent)}
+.hero .hero-title{color:var(--accent-light)}
+.hero h1:after{content:"";display:block;width:64px;height:3px;background:var(--accent);margin-top:22px}
+.button:not(.secondary),.languages button[aria-pressed=true],.filters button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--bg)}
+.button.secondary{border-color:var(--accent-line);color:var(--accent-light)}
+.button:hover,.button.secondary:hover{background:var(--accent-light);border-color:var(--accent-light);color:var(--bg)}
+.navlinks a:hover,.domain-strip a:hover,.contact-list a:hover,.skill a:hover{color:var(--accent-light)}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline-color:var(--accent)}
+.hero-visual,.athletic-visual,.editorial-mark{background:radial-gradient(ellipse at 85% 12%,#a99af52b,transparent 58%),linear-gradient(145deg,#172c56,#0d162d 75%);border-color:var(--accent-line)}
+.hero-lines{border-color:var(--accent-line)}
+.project-cover{background:linear-gradient(135deg,#223c76,#211c42)}
+.project-cover:after{border-color:var(--accent-line);box-shadow:0 0 0 18px #a99af50b,0 0 0 36px #a99af50b}
+.project-card:hover,.project-card:focus-within{border-color:var(--accent-line)}
+.skill a{border-bottom-color:var(--accent-line)}
+.tags span{border-color:var(--accent-line)}
+::selection{background:var(--accent);color:var(--bg)}
