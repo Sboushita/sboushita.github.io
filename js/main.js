@@ -14,7 +14,7 @@ const featured=["01","04","07","10","11","15"];
 if(cats.includes(initialFilter)){filter=initialFilter;expanded=true;}
 
 // Authentic photo assets: retain existing visual until a local image loads.
-const photoMap={"01":"squash.webp","10":"olympic-visit.webp"};
+const photoMap={"10":"olympic-visit.webp"};
 function attachPhoto(el,file,fr,en){
  if(!el||el.querySelector("img.real-photo")||el.dataset.loadingPhoto)return;
  el.dataset.loadingPhoto="1";
@@ -25,7 +25,7 @@ function attachPhoto(el,file,fr,en){
 }
 const orgLogos={"easyGym":"easygym-vector-logo.png","PureBreeze":"Logo_monogramme_principal.png","Fédération Française de Squash":"https://commons.wikimedia.org/wiki/Special:FilePath/LOGO_FFSQUASH_2018.jpg","Comité National Olympique Marocain":"https://cnom.org.ma/sites/default/files/inline-images/Logo_CNOM_0_0.png","Sports Management School":"https://static.wixstatic.com/media/2565f3_65f94f02075f4db0bdc362c7d01c7720~mv2.png","Université Paris Nanterre":"https://upload.wikimedia.org/wikipedia/commons/a/a3/Logo_Universit%C3%A9_Paris-Nanterre.svg","Institut Royal de Formation des Cadres":"https://www.wadifapublic.ma/logos/57552797-d1a0-499f-b233-c826680c9017.png","Institut des Sciences du Sport":"https://www.wadifapublic.ma/logos/9d8dc5b9-b4d5-42e4-8273-d0a0fe4be201.png"};
 function logos(){
- const targets=[...$("[data-org]").map(el=>[el.dataset.org,el.querySelector(".org")]),...$(".degree").map(el=>[el.querySelector("h3+p")?.textContent,el.querySelector("h3")])];
+ const targets=[...$$("[data-org]").map(el=>[el.dataset.org,el.querySelector(".org")]),...$$(".degree").map(el=>[el.querySelector("h3+p")?.textContent,el.querySelector("h3")])];
  targets.forEach(([name,anchor])=>{
   if(!anchor||!orgLogos[name]||anchor.parentElement.querySelector(".org-logo-wrap"))return;
   const wrap=document.createElement("span");wrap.className="org-logo-wrap";wrap.hidden=true;
@@ -36,11 +36,11 @@ function logos(){
  });
 }
 function photos(){
- attachPhoto($(".hero-visual"),"portrait.webp","Portrait professionnel","Professional portrait");
- attachPhoto($(".editorial-mark"),"squash.webp","Dans un environnement sportif, en tenue FFSquash","In a sporting environment, wearing FFSquash apparel");
- attachPhoto($(".athletic-visual"),"judo-combat.webp","Combat de judo en compétition","Competitive judo bout");
+ 
+
+ 
  $$("[data-photo]").forEach(el=>attachPhoto(el,el.dataset.photo,el.dataset.fr,el.dataset.en));
- $$(".project-card").forEach(card=>{const id=card.querySelector("[data-project]")?.dataset.project;if(photoMap[id])attachPhoto(card.querySelector(".project-cover"),photoMap[id],id==="10"?"Visite olympique — photographie anonymisée":id==="07"||id==="08"?"Environnement olympique au CNOM":"Environnement sportif FFSquash",id==="10"?"Olympic visit — anonymised photograph":id==="07"||id==="08"?"CNOM Olympic environment":"FFSquash sporting environment")});
+ $$(".project-card").forEach(card=>{const id=card.querySelector("[data-project]")?.dataset.project;if(photoMap[id])attachPhoto(card.querySelector(".project-cover"),photoMap[id],"Visite olympique — photographie anonymisée","Olympic visit — anonymised photograph")});
  $$(".real-photo").forEach(img=>img.alt=document.documentElement.lang==="en"?img.dataset.altEn:img.dataset.altFr);
 }
 
@@ -61,6 +61,7 @@ photos();
 function render(){
 const t=portfolio.labels[lang],i=lang==="fr"?0:1;
 document.documentElement.lang=lang;
+$("[data-fr-text]").forEach(el=>el.textContent=i?el.dataset.enText:el.dataset.frText);
 $$("[data-profile-label]").forEach(el=>el.textContent=i?"Profile":"Profil");
 $$("[data-project-count]").forEach(el=>el.textContent=i?"Selected work":"Réalisations sélectionnées");
 const page=document.body.dataset.page;if(page){const title=page==="home"?"Professional Portfolio":(t[page]||page);document.title="Salim BOUSHITA | "+title;}
