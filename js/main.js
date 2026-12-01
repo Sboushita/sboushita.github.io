@@ -1,170 +1,51 @@
-
-/* =========================================
-   SALIM BOUSHITA — PROFESSIONAL PORTFOLIO
-   Interactive Engine
-   ========================================= */
-
+/* Portfolio interactions — no external runtime dependencies */
 document.addEventListener("DOMContentLoaded", () => {
-
-    "use strict";
-
-    /* 01 — Language Configuration */
-
-    const supportedLanguages = ["fr", "en"];
-    const defaultLanguage = "fr";
-    const storageKey = "portfolio-language";
-
-    let currentLanguage = defaultLanguage;
-
-    const languageButtons = document.querySelectorAll(
-        ".language-switcher [data-lang]"
-    );
-
-    /* 02 — HTML Translation Mapping */
-
-    const translationElements = {
-
-        'nav a[href="#home"]:not(.brand)': "navHome",
-        'nav a[href="#about"]': "navAbout",
-        'nav a[href="#experience"]': "navExperience",
-        'nav a[href="#projects"]': "navProjects",
-        'nav a[href="#athletic"]': "navAthletic",
-        'nav a[href="#education"]': "navEducation",
-        'nav a[href="#expertise"]': "navExpertise",
-        'nav a[href="#contact"]': "navContact",
-
-        ".hero-content > p:not(.eyebrow)": "heroSubtitle",
-        ".hero-content .button": "exploreButton",
-
-        "#about > h2": "aboutTitle",
-        "#experience > h2": "experienceTitle",
-        "#projects > h2": "projectsTitle",
-        "#athletic > h2": "athleticTitle",
-        "#education > h2": "educationTitle",
-        "#expertise > h2": "expertiseTitle",
-        "#contact > h2": "contactTitle"
-
-    };
-
-    /* 03 — Apply Language */
-
-    function setLanguage(language) {
-
-        if (!supportedLanguages.includes(language)) {
-            language = defaultLanguage;
-        }
-
-        if (typeof translations === "undefined") {
-            console.error("Translation dictionary not found.");
-            return;
-        }
-
-        const dictionary = translations[language];
-
-        currentLanguage = language;
-
-        document.documentElement.lang = language;
-
-        // Translate existing HTML elements
-
-        Object.entries(translationElements).forEach(
-            ([selector, key]) => {
-
-                const elements = document.querySelectorAll(selector);
-
-                elements.forEach(element => {
-
-                    if (typeof dictionary[key] === "string") {
-                        element.textContent = dictionary[key];
-                    }
-
-                });
-
-            }
-        );
-
-        // Translate future portfolio content
-
-        document.querySelectorAll("[data-i18n]").forEach(element => {
-
-            const key = element.dataset.i18n;
-
-            if (typeof dictionary[key] === "string") {
-                element.textContent = dictionary[key];
-            }
-
-        });
-
-        // Update active language button
-
-        languageButtons.forEach(button => {
-
-            const isActive = button.dataset.lang === language;
-
-            button.classList.toggle("active", isActive);
-
-            button.setAttribute(
-                "aria-pressed",
-                String(isActive)
-            );
-
-        });
-
-        // Save language preference
-
-        try {
-            localStorage.setItem(storageKey, language);
-        } catch (error) {
-            // The website remains functional without storage.
-        }
-
-        // Update navigation accessibility
-
-        const navigation = document.querySelector("nav");
-
-        if (navigation) {
-
-            navigation.setAttribute(
-                "aria-label",
-                language === "fr"
-                    ? "Navigation principale"
-                    : "Main navigation"
-            );
-
-        }
-
-    }
-
-    /* 04 — Language Switcher Events */
-
-    languageButtons.forEach(button => {
-
-        button.addEventListener("click", () => {
-
-            setLanguage(button.dataset.lang);
-
-        });
-
-    });
-
-    /* 05 — Restore Saved Language */
-
-    try {
-
-        const savedLanguage = localStorage.getItem(storageKey);
-
-        if (supportedLanguages.includes(savedLanguage)) {
-            currentLanguage = savedLanguage;
-        }
-
-    } catch (error) {
-        currentLanguage = defaultLanguage;
-    }
-
-    /* 06 — Initialize Portfolio */
-
-    setLanguage(currentLanguage);
-
-    console.info("Portfolio initialized successfully.");
-
+"use strict";
+const $=s=>document.querySelector(s), $$=s=>Array.from(document.querySelectorAll(s));
+let lang="fr", filter="all", expanded=false;
+const opened=new Set(["Fédération Française de Squash"]), projectOpened=new Set();
+try{if(["fr","en"].includes(localStorage.getItem("portfolio-language")))lang=localStorage.getItem("portfolio-language")}catch{}
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const tags=a=>'<div class="tags">'+a.map(s=>'<span>'+esc(s)+'</span>').join("")+'</div>';
+const list=a=>'<ul class="clean-list">'+a.map(s=>'<li>'+esc(s)+'</li>').join("")+'</ul>';
+const cats=["all","events","development","operations","business","marketing","digital"];
+const featured=["01","04","07","10","11","15"];
+function renderProjects(){
+const t=portfolio.labels[lang], i=lang==="fr"?0:1;
+$("#filters").innerHTML=cats.map(c=>'<button type="button" data-filter="'+c+'" aria-pressed="'+(c===filter)+'">'+esc(t[c])+'</button>').join("");
+$("#filters").setAttribute("aria-label",i?"Project filters":"Filtres des projets");
+let matching=portfolio.projects.filter(p=>filter==="all"||p[4].includes(filter));
+let visible=filter==="all"&&!expanded?matching.filter(p=>featured.includes(p[0])):matching;
+$("#project-grid").innerHTML=visible.map(p=>'<article class="project-card"><div class="project-cover" aria-hidden="true"><strong>'+p[0]+'</strong><small>'+esc(p[1])+'</small></div><div class="project-body"><small>'+esc(p[1]+' / '+p[2])+'</small><h3>'+esc(p[3])+'</h3><p>'+esc(p[5+i])+'</p><details data-project="'+p[0]+'" '+(projectOpened.has(p[0])?"open":"")+'><summary>'+esc(t.details)+' ↗</summary><p>'+esc(t.role)+'</p>'+list(p[7+i])+'</details></div></article>').join("");
+$$("[data-project]").forEach(el=>el.addEventListener("toggle",()=>el.open?projectOpened.add(el.dataset.project):projectOpened.delete(el.dataset.project)));
+$("#project-status").textContent=visible.length+" / "+matching.length+" "+t.count;
+$("#all-projects").hidden=filter!=="all";
+$("#all-projects").textContent=expanded?t.less:t.more;
+}
+function render(){
+const t=portfolio.labels[lang],i=lang==="fr"?0:1;
+document.documentElement.lang=lang;
+$("nav").setAttribute("aria-label",i?"Main navigation":"Navigation principale");
+$$("[data-t]").forEach(el=>{if(t[el.dataset.t])el.textContent=t[el.dataset.t]});
+$$("[data-lang]").forEach(el=>el.setAttribute("aria-pressed",String(el.dataset.lang===lang)));
+$("#bio").innerHTML=portfolio.bio[lang].map(s=>"<p>"+esc(s)+"</p>").join("");
+$("#career").innerHTML=portfolio.experiences.map(e=>'<details data-org="'+esc(e[0])+'" '+(opened.has(e[0])?"open":"")+'><summary class="career-summary"><small>'+esc(e[1][i])+'</small><span><span class="org">'+esc(e[0])+'</span><span class="role">'+esc(e[2][i])+'</span></span><span class="toggle" aria-hidden="true"></span></summary><div class="career-content">'+list(e[3+i])+tags(e[5])+'</div></details>').join("");
+$$("[data-org]").forEach(el=>el.addEventListener("toggle",()=>el.open?opened.add(el.dataset.org):opened.delete(el.dataset.org)));
+$("#athletic-list").innerHTML=portfolio.athletic[lang].map(s=>"<li>"+esc(s)+"</li>").join("");
+$("#degrees").innerHTML=portfolio.degrees.map(d=>'<article class="degree"><div><small>'+esc(d[0])+'</small><small>'+esc(Array.isArray(d[1])?d[1][i]:d[1])+'</small></div><div><h3>'+esc(d[3][i])+'</h3><p>'+esc(d[2])+'</p>'+tags(d[4].split(" · "))+'</div></article>').join("");
+$("#skills").innerHTML=portfolio.skills.map((s,n)=>'<article class="skill"><small>0'+(n+1)+'</small><h3>'+esc(s[0])+'</h3><p>'+esc(s[1+i])+'</p>'+tags(s[3])+'<a href="#projects" data-related="'+s[4]+'">'+esc(t.related)+'</a></article>').join("");
+$("#cross-skills").innerHTML=portfolio.cross.map(s=>"<span>"+esc(s)+"</span>").join("");
+renderProjects();
+try{localStorage.setItem("portfolio-language",lang)}catch{}
+}
+$$("[data-lang]").forEach(b=>b.addEventListener("click",()=>{lang=b.dataset.lang;render()}));
+$("#filters").addEventListener("click",e=>{const b=e.target.closest("[data-filter]");if(!b)return;filter=b.dataset.filter;renderProjects();const next=$('[data-filter="'+filter+'"]');if(next)next.focus()});
+$("#all-projects").addEventListener("click",()=>{expanded=!expanded;renderProjects()});
+$("#skills").addEventListener("click",e=>{const a=e.target.closest("[data-related]");if(a){filter=a.dataset.related;expanded=true;renderProjects()}});
+const menu=$("#menu"),nav=$("#navlinks");
+function closeMenu(){nav.classList.remove("open");menu.setAttribute("aria-expanded","false")}
+menu.addEventListener("click",()=>{const open=nav.classList.toggle("open");menu.setAttribute("aria-expanded",String(open))});
+nav.addEventListener("click",e=>{if(e.target.closest("a"))closeMenu()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&nav.classList.contains("open")){closeMenu();menu.focus()}});
+render();
 });
