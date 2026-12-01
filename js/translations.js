@@ -35,7 +35,8 @@ const portfolio = {
       "business": "Sport Business",
       "marketing": "Marketing & communication",
       "digital": "Digital & e-commerce",
-      "count": "projets"
+      "count": "projets",
+      "contactPending": "Coordonnées professionnelles à venir."
     },
     "en": {
       "skip": "Skip to content",
@@ -71,7 +72,8 @@ const portfolio = {
       "business": "Sport Business",
       "marketing": "Marketing & Communication",
       "digital": "Digital & E-commerce",
-      "count": "projects"
+      "count": "projects",
+      "contactPending": "Professional contact details coming soon."
     }
   },
   "bio": {
@@ -585,8 +587,8 @@ const portfolio = {
     ],
     [
       "Project Management",
-      "Structuration, planification et suivi de projets, de leur conception à leur évaluation. Formation en gestion budgétaire et gestion des risques.",
-      "Project structuring, planning and monitoring, from conception to evaluation. Academic background in budgeting and risk management.",
+      "Structuration, planification et suivi de projets, de leur conception à leur évaluation. Connaissances en gestion budgétaire et gestion des risques.",
+      "Project structuring, planning and monitoring, from conception to evaluation. Knowledge of budgeting and risk management.",
       [
         "Project Planning",
         "Budget Management",
