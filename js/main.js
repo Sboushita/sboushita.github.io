@@ -14,21 +14,25 @@ const featured=["01","04","07","10","11","15"];
 if(cats.includes(initialFilter)){filter=initialFilter;expanded=true;}
 
 // Authentic photo assets: retain existing visual until a local image loads.
-const photoMap={"01":"squash.webp","03":"squash.webp","07":"cnom.webp","08":"cnom.webp","10":"olympic-visit.webp"};
+const photoMap={"01":"squash.webp","10":"olympic-visit.webp"};
 function attachPhoto(el,file,fr,en){
- if(!el||el.querySelector("img.real-photo"))return;
+ if(!el||el.querySelector("img.real-photo")||el.dataset.loadingPhoto)return;
+ el.dataset.loadingPhoto="1";
  const img=new Image();img.className="real-photo";img.alt=document.documentElement.lang==="en"?en:fr;img.dataset.altFr=fr;img.dataset.altEn=en;img.decoding="async";
  img.addEventListener("load",()=>{el.classList.add("has-photo");el.append(img);el.removeAttribute("aria-hidden")},{once:true});
+ img.addEventListener("error",()=>delete el.dataset.loadingPhoto,{once:true});
  img.src=file;
 }
-const orgLogos={"easyGym":"easygym-vector-logo.png","PureBreeze":"Logo_monogramme_principal.png"};
+const orgLogos={"easyGym":"easygym-vector-logo.png","PureBreeze":"Logo_monogramme_principal.png","Fédération Française de Squash":"https://commons.wikimedia.org/wiki/Special:FilePath/LOGO_FFSQUASH_2018.jpg","Comité National Olympique Marocain":"https://cnom.org.ma/sites/default/files/inline-images/Logo_CNOM_0_0.png","Sports Management School":"https://static.wixstatic.com/media/2565f3_65f94f02075f4db0bdc362c7d01c7720~mv2.png","Université Paris Nanterre":"https://upload.wikimedia.org/wikipedia/commons/a/a3/Logo_Universit%C3%A9_Paris-Nanterre.svg","Institut Royal de Formation des Cadres":"https://www.wadifapublic.ma/logos/57552797-d1a0-499f-b233-c826680c9017.png","Institut des Sciences du Sport":"https://www.wadifapublic.ma/logos/9d8dc5b9-b4d5-42e4-8273-d0a0fe4be201.png"};
 function logos(){
- $$("[data-org]").forEach(el=>{
-  const file=orgLogos[el.dataset.org];
-  if(!file||el.querySelector(".org-logo"))return;
-  const org=el.querySelector(".org");if(!org)return;
-  const img=new Image();img.className="org-logo";img.alt="";img.decoding="async";
-  img.addEventListener("load",()=>{const wrap=document.createElement("span");wrap.className="org-logo-wrap";wrap.append(img);org.before(wrap)},{once:true});img.src=file;
+ const targets=[...$("[data-org]").map(el=>[el.dataset.org,el.querySelector(".org")]),...$(".degree").map(el=>[el.querySelector("h3+p")?.textContent,el.querySelector("h3")])];
+ targets.forEach(([name,anchor])=>{
+  if(!anchor||!orgLogos[name]||anchor.parentElement.querySelector(".org-logo-wrap"))return;
+  const wrap=document.createElement("span");wrap.className="org-logo-wrap";wrap.hidden=true;
+  const img=new Image();img.className="org-logo";img.alt="";img.decoding="async";img.referrerPolicy="no-referrer";
+  img.addEventListener("load",()=>{wrap.hidden=false},{once:true});
+  img.addEventListener("error",()=>wrap.remove(),{once:true});
+  wrap.append(img);anchor.before(wrap);img.src=orgLogos[name];
  });
 }
 function photos(){
