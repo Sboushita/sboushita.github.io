@@ -28,6 +28,8 @@ $("#all-projects").textContent=expanded?t.less:t.more;
 function render(){
 const t=portfolio.labels[lang],i=lang==="fr"?0:1;
 document.documentElement.lang=lang;
+$("[data-profile-label]").forEach(el=>el.textContent=i?"Profile":"Profil");
+$("[data-project-count]").forEach(el=>el.textContent=i?"Selected work":"Réalisations sélectionnées");
 const page=document.body.dataset.page;if(page){const title=page==="home"?"Professional Portfolio":(t[page]||page);document.title="Salim BOUSHITA | "+title;}
 $("[data-home-label]").forEach(el=>el.textContent=i?"Home":"Accueil");
 $("[data-top-label]").forEach(el=>el.textContent=t.back);
@@ -48,10 +50,34 @@ $$("[data-lang]").forEach(b=>b.addEventListener("click",()=>{lang=b.dataset.lang
 $("#filters")?.addEventListener("click",e=>{const b=e.target.closest("[data-filter]");if(!b)return;filter=b.dataset.filter;renderProjects();const next=$('[data-filter="'+filter+'"]');if(next)next.focus()});
 $("#all-projects")?.addEventListener("click",()=>{expanded=!expanded;renderProjects()});
 $("#skills")?.addEventListener("click",e=>{const a=e.target.closest("[data-related]");if(a&&$("#project-grid")){e.preventDefault();filter=a.dataset.related;expanded=true;renderProjects()}});
-const menu=$("#menu"),nav=$("#navlinks");
-function closeMenu(){nav.classList.remove("open");menu.setAttribute("aria-expanded","false")}
+const menu=$("#menu"),nav=$("#navlinks"),profile=$("#profile-menu");
+if(profile){document.addEventListener("click",e=>{if(!profile.contains(e.target))profile.open=false});document.addEventListener("keydown",e=>{if(e.key==="Escape"&&profile.open){profile.open=false;profile.querySelector("summary").focus()}})}
+function closeMenu(){if(profile)profile.open=false;nav.classList.remove("open");menu.setAttribute("aria-expanded","false")}
 menu.addEventListener("click",()=>{const open=nav.classList.toggle("open");menu.setAttribute("aria-expanded",String(open))});
 nav.addEventListener("click",e=>{if(e.target.closest("a"))closeMenu()});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&nav.classList.contains("open")){closeMenu();menu.focus()}});
 render();
+const progress=document.querySelector(".reading-progress");
+if(progress){const update=()=>{const max=document.documentElement.scrollHeight-innerHeight;progress.style.transform="scaleX("+ (max>0?Math.min(1,Math.max(0,scrollY/max)):0)+")"};addEventListener("scroll",update,{passive:true});addEventListener("resize",update);update();}
+const dialog=document.querySelector("#project-dialog");
+if(dialog){
+ let returnFocus=null;
+ const close=()=>dialog.close();
+ dialog.querySelector("[data-close-dialog]").addEventListener("click",close);
+ dialog.addEventListener("click",e=>{if(e.target===dialog)close()});
+ dialog.addEventListener("close",()=>{returnFocus?.focus();returnFocus=null});
+ $("#project-grid").addEventListener("click",e=>{
+  const summary=e.target.closest("summary");
+  if(!summary||typeof dialog.showModal!=="function")return;
+  const detail=summary.closest("[data-project]");
+  if(!detail)return;
+  const p=portfolio.projects.find(x=>x[0]===detail.dataset.project);
+  if(!p)return;
+  e.preventDefault();returnFocus=summary;
+  const i=lang==="fr"?0:1,t=portfolio.labels[lang];
+  dialog.querySelector("[data-dialog-content]").innerHTML='<p class="eyebrow">'+esc(p[1]+" / "+p[2])+'</p><h2 id="project-dialog-title">'+esc(p[3])+'</h2><p class="muted">'+esc(p[5+i])+'</p><h3>'+esc(t.role)+'</h3>'+list(p[7+i])+tags(p[4].map(c=>t[c]));
+  dialog.querySelector("[data-close-dialog]").setAttribute("aria-label",i?"Close":"Fermer");
+  dialog.showModal();
+ });
+}
 });
