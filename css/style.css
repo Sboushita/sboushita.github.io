@@ -208,3 +208,8 @@ body[data-page=home] main>section.hero{padding-top:clamp(35px,6vw,85px);padding-
 .sport-feature figcaption,.sport-podium figcaption,.cnom-feature figcaption{font-size:.75rem;color:var(--silver);margin-top:9px}
 .cnom-feature{max-width:480px;margin:32px 0 0 34px}.cnom-feature img{object-fit:contain;max-height:380px;background:#10192f}
 @media(max-width:850px){.athletic-editorial{grid-template-columns:1fr;gap:25px}.hero-visual.portrait-frame{max-width:360px;max-height:none}.cnom-feature{margin-left:0}.sport-podium{max-width:200px}}
+
+/* Frameless portrait, preserve the complete head and blend the backdrop */
+body[data-page="home"] .hero-visual.portrait-frame{display:block;position:relative;width:min(100%,400px);height:auto;max-height:none;max-width:none;aspect-ratio:auto;margin-inline:auto;border:0;border-radius:0;background:transparent;box-shadow:none;overflow:visible;isolation:auto}
+body[data-page="home"] .portrait-original{display:block;width:100%;height:auto;max-height: min(68vh,660px);object-fit:contain;object-position:center top;mask-image:linear-gradient(to bottom,#000 0%,#000 85%,transparent 100%);-webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 85%,transparent 100%)}
+@media(max-width:850px){body[data-page="home"] .hero-visual.portrait-frame{width:min(100%,310px)}body[data-page="home"] .portrait-original{max-height:none}}
