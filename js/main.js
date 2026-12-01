@@ -36,25 +36,7 @@ function logos(){
  });
 }
 
-function blendPortrait(){
- const img=document.querySelector(".portrait-original");
- if(!img)return;
- const process=()=>{
-  if(!img.naturalWidth||img.dataset.blended)return;
-  try{
-   const c=document.createElement("canvas");c.width=img.naturalWidth;c.height=img.naturalHeight;
-   const ctx=c.getContext("2d",{willReadFrequently:true});ctx.drawImage(img,0,0);
-   const {width:w,height:h}=c, frame=ctx.getImageData(0,0,w,h),d=frame.data;
-   const seen=new Uint8Array(w*h),q=new Int32Array(w*h);let a=0,b=0;
-   const add=p=>{if(p<0||p>=w*h||seen[p])return;seen[p]=1;const k=p*4,r=d[k],g=d[k+1],v=d[k+2];if(Math.min(r,g,v)>175&&Math.max(r,g,v)-Math.min(r,g,v)<35)q[b++]=p;};
-   for(let x=0;x<w;x++){add(x);add((h-1)*w+x)}for(let y=0;y<h;y++){add(y*w);add(y*w+w-1)}
-   while(a<b){const p=q[a++],x=p%w,k=p*4;d[k]=12;d[k+1]=20;d[k+2]=40;if(x>0)add(p-1);if(x<w-1)add(p+1);add(p-w);add(p+w)}
-   ctx.putImageData(frame,0,0);img.dataset.blended="1";img.src=c.toDataURL("image/png");
-  }catch(e){console.warn("Portrait background could not be processed",e)}
- };
- if(img.complete)process();else img.addEventListener("load",process,{once:true});
-}
-blendPortrait();
+
 
 function photos(){
  
