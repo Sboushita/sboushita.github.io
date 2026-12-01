@@ -21,13 +21,23 @@ function attachPhoto(el,file,fr,en){
  img.addEventListener("load",()=>{el.classList.add("has-photo");el.append(img);el.removeAttribute("aria-hidden")},{once:true});
  img.src=file;
 }
+const orgLogos={"easyGym":"easygym-vector-logo.png","PureBreeze":"Logo_monogramme_principal.png"};
+function logos(){
+ $("[data-org]").forEach(el=>{
+  const file=orgLogos[el.dataset.org];
+  if(!file||el.querySelector(".org-logo"))return;
+  const org=el.querySelector(".org");if(!org)return;
+  const img=new Image();img.className="org-logo";img.alt="";img.decoding="async";
+  img.addEventListener("load",()=>{const wrap=document.createElement("span");wrap.className="org-logo-wrap";wrap.append(img);org.before(wrap)},{once:true});img.src=file;
+ });
+}
 function photos(){
  attachPhoto($(".hero-visual"),"portrait.webp","Portrait professionnel","Professional portrait");
  attachPhoto($(".editorial-mark"),"squash.webp","Dans un environnement sportif, en tenue FFSquash","In a sporting environment, wearing FFSquash apparel");
  attachPhoto($(".athletic-visual"),"judo-combat.webp","Combat de judo en compétition","Competitive judo bout");
- $("[data-photo]").forEach(el=>attachPhoto(el,el.dataset.photo,el.dataset.fr,el.dataset.en));
- $(".project-card").forEach(card=>{const id=card.querySelector("[data-project]")?.dataset.project;if(photoMap[id])attachPhoto(card.querySelector(".project-cover"),photoMap[id],id==="10"?"Visite olympique — photographie anonymisée":id==="07"||id==="08"?"Environnement olympique au CNOM":"Environnement sportif FFSquash",id==="10"?"Olympic visit — anonymised photograph":id==="07"||id==="08"?"CNOM Olympic environment":"FFSquash sporting environment")});
- $(".real-photo").forEach(img=>img.alt=document.documentElement.lang==="en"?img.dataset.altEn:img.dataset.altFr);
+ $$("[data-photo]").forEach(el=>attachPhoto(el,el.dataset.photo,el.dataset.fr,el.dataset.en));
+ $$(".project-card").forEach(card=>{const id=card.querySelector("[data-project]")?.dataset.project;if(photoMap[id])attachPhoto(card.querySelector(".project-cover"),photoMap[id],id==="10"?"Visite olympique — photographie anonymisée":id==="07"||id==="08"?"Environnement olympique au CNOM":"Environnement sportif FFSquash",id==="10"?"Olympic visit — anonymised photograph":id==="07"||id==="08"?"CNOM Olympic environment":"FFSquash sporting environment")});
+ $$(".real-photo").forEach(img=>img.alt=document.documentElement.lang==="en"?img.dataset.altEn:img.dataset.altFr);
 }
 
 function renderProjects(){
@@ -47,11 +57,11 @@ photos();
 function render(){
 const t=portfolio.labels[lang],i=lang==="fr"?0:1;
 document.documentElement.lang=lang;
-$("[data-profile-label]").forEach(el=>el.textContent=i?"Profile":"Profil");
-$("[data-project-count]").forEach(el=>el.textContent=i?"Selected work":"Réalisations sélectionnées");
+$$("[data-profile-label]").forEach(el=>el.textContent=i?"Profile":"Profil");
+$$("[data-project-count]").forEach(el=>el.textContent=i?"Selected work":"Réalisations sélectionnées");
 const page=document.body.dataset.page;if(page){const title=page==="home"?"Professional Portfolio":(t[page]||page);document.title="Salim BOUSHITA | "+title;}
-$("[data-home-label]").forEach(el=>el.textContent=i?"Home":"Accueil");
-$("[data-top-label]").forEach(el=>el.textContent=t.back);
+$$("[data-home-label]").forEach(el=>el.textContent=i?"Home":"Accueil");
+$$("[data-top-label]").forEach(el=>el.textContent=t.back);
 $("nav").setAttribute("aria-label",i?"Main navigation":"Navigation principale");
 $$("[data-t]").forEach(el=>{if(t[el.dataset.t])el.textContent=t[el.dataset.t]});
 $$("[data-lang]").forEach(el=>el.setAttribute("aria-pressed",String(el.dataset.lang===lang)));
@@ -64,6 +74,7 @@ if($("#skills"))$("#skills").innerHTML=portfolio.skills.map((s,n)=>'<article cla
 if($("#cross-skills"))$("#cross-skills").innerHTML=portfolio.cross.map(s=>"<span>"+esc(s)+"</span>").join("");
 renderProjects();
 photos();
+logos();
 try{localStorage.setItem("portfolio-language",lang)}catch{}
 }
 $$("[data-lang]").forEach(b=>b.addEventListener("click",()=>{lang=b.dataset.lang;render()}));
