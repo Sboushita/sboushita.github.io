@@ -19,7 +19,7 @@ function attachPhoto(el,file,fr,en){
  if(!el||el.querySelector("img.real-photo"))return;
  const img=new Image();img.className="real-photo";img.alt=document.documentElement.lang==="en"?en:fr;img.dataset.altFr=fr;img.dataset.altEn=en;img.decoding="async";
  img.addEventListener("load",()=>{el.classList.add("has-photo");el.append(img);el.removeAttribute("aria-hidden")},{once:true});
- img.src="assets/images/"+file;
+ img.src=file;
 }
 function photos(){
  attachPhoto($(".hero-visual"),"portrait.webp","Portrait professionnel","Professional portrait");
