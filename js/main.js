@@ -12,6 +12,24 @@ const list=a=>'<ul class="clean-list">'+a.map(s=>'<li>'+esc(s)+'</li>').join("")
 const cats=["all","events","development","operations","business","marketing","digital"];
 const featured=["01","04","07","10","11","15"];
 if(cats.includes(initialFilter)){filter=initialFilter;expanded=true;}
+
+// Authentic photo assets: retain existing visual until a local image loads.
+const photoMap={"01":"squash.webp","03":"squash.webp","07":"cnom.webp","08":"cnom.webp","10":"olympic-visit.webp"};
+function attachPhoto(el,file,fr,en){
+ if(!el||el.querySelector("img.real-photo"))return;
+ const img=new Image();img.className="real-photo";img.alt=document.documentElement.lang==="en"?en:fr;img.dataset.altFr=fr;img.dataset.altEn=en;img.decoding="async";
+ img.addEventListener("load",()=>{el.classList.add("has-photo");el.append(img);el.removeAttribute("aria-hidden")},{once:true});
+ img.src="assets/images/"+file;
+}
+function photos(){
+ attachPhoto($(".hero-visual"),"portrait.webp","Portrait professionnel","Professional portrait");
+ attachPhoto($(".editorial-mark"),"squash.webp","Dans un environnement sportif, en tenue FFSquash","In a sporting environment, wearing FFSquash apparel");
+ attachPhoto($(".athletic-visual"),"judo-combat.webp","Combat de judo en compétition","Competitive judo bout");
+ $("[data-photo]").forEach(el=>attachPhoto(el,el.dataset.photo,el.dataset.fr,el.dataset.en));
+ $(".project-card").forEach(card=>{const id=card.querySelector("[data-project]")?.dataset.project;if(photoMap[id])attachPhoto(card.querySelector(".project-cover"),photoMap[id],id==="10"?"Visite olympique — photographie anonymisée":id==="07"||id==="08"?"Environnement olympique au CNOM":"Environnement sportif FFSquash",id==="10"?"Olympic visit — anonymised photograph":id==="07"||id==="08"?"CNOM Olympic environment":"FFSquash sporting environment")});
+ $(".real-photo").forEach(img=>img.alt=document.documentElement.lang==="en"?img.dataset.altEn:img.dataset.altFr);
+}
+
 function renderProjects(){
 if(!$("#project-grid"))return;
 const t=portfolio.labels[lang], i=lang==="fr"?0:1;
@@ -24,6 +42,7 @@ $$("[data-project]").forEach(el=>el.addEventListener("toggle",()=>el.open?projec
 $("#project-status").textContent=visible.length+" / "+matching.length+" "+t.count;
 $("#all-projects").hidden=filter!=="all";
 $("#all-projects").textContent=expanded?t.less:t.more;
+photos();
 }
 function render(){
 const t=portfolio.labels[lang],i=lang==="fr"?0:1;
@@ -44,6 +63,7 @@ if($("#degrees"))$("#degrees").innerHTML=portfolio.degrees.map(d=>'<article clas
 if($("#skills"))$("#skills").innerHTML=portfolio.skills.map((s,n)=>'<article class="skill"><small>0'+(n+1)+'</small><h3>'+esc(s[0])+'</h3><p>'+esc(s[1+i])+'</p>'+tags(s[3])+'<a href="projects.html?filter='+s[4]+'" data-related="'+s[4]+'">'+esc(t.related)+'</a></article>').join("");
 if($("#cross-skills"))$("#cross-skills").innerHTML=portfolio.cross.map(s=>"<span>"+esc(s)+"</span>").join("");
 renderProjects();
+photos();
 try{localStorage.setItem("portfolio-language",lang)}catch{}
 }
 $$("[data-lang]").forEach(b=>b.addEventListener("click",()=>{lang=b.dataset.lang;render()}));
