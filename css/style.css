@@ -58,3 +58,58 @@ body[data-page] main>section{animation:page-enter .42s ease-out both}
 }
 @media(prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation-duration:0s!important}}
 @media(max-width:850px){.navlinks a{display:block}.navlinks a[aria-current="page"]:after{right:auto;width:32px}.page-navigation{padding:18px 6%}}
+
+/* V3 — Editorial × Minimalism × Motion */
+:root{--surface:#101a31;--accent-dim:#a99af51a}
+body[data-page] nav{padding:16px 6%;max-width:1600px}
+.navlinks{gap:clamp(16px,2.4vw,36px)}.navlinks a{font-size:.84rem}
+.navlinks .nav-contact{border:1px solid var(--accent-line);padding:9px 16px;color:var(--accent-light);border-radius:4px}
+.profile-menu{position:relative}.profile-menu summary{display:flex;align-items:center;gap:8px;color:var(--silver);font-size:.84rem;padding:6px 0}
+.profile-menu summary:after{content:"";width:6px;height:6px;border-right:1px solid currentColor;border-bottom:1px solid currentColor;transform:rotate(45deg);margin-bottom:3px}
+.profile-menu[open] summary:after{transform:rotate(225deg);margin-bottom:0}
+.profile-menu.is-current>summary{color:var(--accent-light)}
+.profile-menu ul{position:absolute;top:calc(100% + 15px);left:-18px;min-width:190px;list-style:none;padding:10px 18px;margin:0;background:#111b34;border:1px solid var(--accent-line);box-shadow:0 12px 30px #0005}
+.profile-menu ul a{white-space:nowrap;display:block;padding:10px 0}
+.reading-progress{position:absolute;bottom:-1px;left:0;right:0;height:2px;background:var(--accent);transform-origin:left;transform:scaleX(0);pointer-events:none}
+body[data-page] main>section{padding-top:clamp(52px,7vw,100px)}
+body[data-page]:not([data-page=home]) h2{max-width:1050px;margin-bottom:clamp(30px,5vw,62px)}
+.hero-grid{grid-template-columns:1.55fr .75fr;gap:7%}
+.hero h1{margin:22px 0 25px}.hero h1 strong{font-size:clamp(2.8rem,6.6vw,7.4rem)}
+.hero-visual{aspect-ratio:3/4;background:radial-gradient(ellipse at 75% 15%,#a99af53b,transparent 58%),linear-gradient(145deg,#172c56,#0d162d 75%);border-radius:2px}
+.hero-visual span{font-size:clamp(4rem,11vw,10rem)}
+.hero .domain-strip{margin-top:42px}
+.hero .domain-strip a{padding:12px 0;font-size:.79rem}
+.hero-quick{display:flex;flex-wrap:wrap;gap:24px;margin-top:20px}.hero-quick a{font-size:.82rem;color:var(--accent-light);border-bottom:1px solid var(--accent-line);padding-bottom:4px}
+.about-layout{grid-template-columns:.65fr 1.65fr;gap:8%}.editorial-mark{aspect-ratio:3/4;font-size:clamp(4rem,8vw,7rem)}.prose{max-width:780px}
+.timeline{position:relative;padding-left:28px;max-width:1100px}.timeline:before{content:"";position:absolute;left:5px;top:12px;bottom:12px;width:1px;background:var(--accent-line)}
+.timeline details{position:relative;padding:26px 0}.timeline details:before{content:"";position:absolute;width:9px;height:9px;left:-27px;top:38px;border:1px solid var(--accent);background:var(--bg);border-radius:50%}
+.timeline details[open]:before{background:var(--accent)}
+.timeline details[open] .career-summary .org{color:var(--accent-light)}
+.career-content{max-width:850px}
+.project-grid{grid-template-columns:repeat(12,minmax(0,1fr));gap:18px}
+.project-card{grid-column:span 4;border-radius:4px;overflow:hidden}
+.project-card:nth-child(6n+1),.project-card:nth-child(6n+2){grid-column:span 6}
+.project-card:nth-child(6n+3),.project-card:nth-child(6n+4),.project-card:nth-child(6n+5),.project-card:nth-child(6n+6){grid-column:span 3}
+.project-cover{aspect-ratio:16/7;min-height:110px}
+.project-card:nth-child(6n+2) .project-cover{background:linear-gradient(145deg,#2c2552,#101a33)}
+.project-card:nth-child(6n+3) .project-cover{background:linear-gradient(145deg,#162d45,#1b1b38)}
+.project-body{padding:clamp(15px,2vw,24px)}
+.project-body h3{font-size:clamp(1rem,1.3vw,1.22rem)}
+.project-body summary{padding:5px 0;cursor:pointer}
+.project-body summary:hover{color:var(--accent-light)}
+.project-dialog{width:min(720px,calc(100% - 32px));max-height:85dvh;border:1px solid var(--accent-line);background:#101a31;color:var(--white);padding:clamp(24px,5vw,48px);border-radius:6px;overflow:auto}
+.project-dialog::backdrop{background:#050a18cc;backdrop-filter:blur(5px)}
+.project-dialog[open]{animation:page-enter .24s ease-out}
+.project-dialog h2{font-size:clamp(2rem,4vw,3rem);margin:16px 0 24px}
+.project-dialog h3{margin-top:24px}.dialog-close{display:block;margin-left:auto;background:transparent;border:1px solid var(--accent-line);color:var(--accent-light);padding:4px 12px;font-size:1.3rem}
+.skills-grid{grid-template-columns:repeat(12,minmax(0,1fr));gap:18px}
+.skill{grid-column:span 4;padding:24px;border:1px solid var(--line);background:var(--surface);border-radius:4px}
+.skill:nth-child(1),.skill:nth-child(2){grid-column:span 6}.skill:nth-child(3),.skill:nth-child(4),.skill:nth-child(5),.skill:nth-child(6){grid-column:span 3}
+.skill h3{font-size:clamp(1.3rem,2vw,1.85rem)}.skill:hover{border-color:var(--accent-line)}
+.degree{padding:28px 0}.athletic-layout{grid-template-columns:1.1fr 1fr}.athletic-visual{aspect-ratio:5/4}
+body[data-page=contact] main>section{max-width:1000px;margin:auto}
+@media(min-width:851px) and (max-width:1100px){.navlinks{gap:15px}.navlinks a,.profile-menu summary{font-size:.74rem}}
+@media(max-width:850px){.profile-menu ul{position:static;box-shadow:none;background:transparent;border:0;padding:0 12px}.profile-menu summary{padding:8px 0;font-size:.9rem}.hero-grid,.about-layout,.athletic-layout{grid-template-columns:1fr}.hero-visual{aspect-ratio:16/8;max-height:250px}.project-card,.project-card:nth-child(n),.skill,.skill:nth-child(n){grid-column:span 6}.navlinks .nav-contact{display:inline-block}}
+@media(max-width:520px){.project-card,.project-card:nth-child(n),.skill,.skill:nth-child(n){grid-column:1/-1}.timeline{padding-left:22px}.timeline details:before{left:-21px}.hero-quick{gap:15px}.hero-visual{max-height:170px}.hero-visual span{font-size:5rem}}
+@media(prefers-reduced-motion:no-preference){.project-card,.skill{transition:transform .2s ease,border-color .2s ease}.skill:hover{transform:translateY(-3px)}}
+@media(prefers-reduced-motion:reduce){.project-dialog[open]{animation:none}}
