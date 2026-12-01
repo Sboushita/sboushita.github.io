@@ -23,7 +23,7 @@ function attachPhoto(el,file,fr,en){
 }
 const orgLogos={"easyGym":"easygym-vector-logo.png","PureBreeze":"Logo_monogramme_principal.png"};
 function logos(){
- $("[data-org]").forEach(el=>{
+ $$("[data-org]").forEach(el=>{
   const file=orgLogos[el.dataset.org];
   if(!file||el.querySelector(".org-logo"))return;
   const org=el.querySelector(".org");if(!org)return;
