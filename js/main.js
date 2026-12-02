@@ -14,7 +14,6 @@ const featured=["01","04","07","10","11","15"];
 if(cats.includes(initialFilter)){filter=initialFilter;expanded=true;}
 
 // Authentic photo assets: retain existing visual until a local image loads.
-const photoMap={"10":"olympic-visit.webp?v=12"};
 function attachPhoto(el,file,fr,en){
  if(!el||el.querySelector("img.real-photo")||el.dataset.loadingPhoto)return;
  el.dataset.loadingPhoto="1";
@@ -75,7 +74,6 @@ function photos(){
 
  
  $$("[data-photo]").forEach(el=>attachPhoto(el,el.dataset.photo,el.dataset.fr,el.dataset.en));
- $$(".project-card").forEach(card=>{const id=card.querySelector("[data-project]")?.dataset.project;if(photoMap[id])attachPhoto(card.querySelector(".project-cover"),photoMap[id],"Visite olympique — photographie anonymisée","Olympic visit — anonymised photograph")});
  $$(".real-photo").forEach(img=>img.alt=document.documentElement.lang==="en"?img.dataset.altEn:img.dataset.altFr);
 }
 
