@@ -54,7 +54,7 @@ $("#filters").innerHTML=cats.map(c=>'<button type="button" data-filter="'+c+'" a
 $("#filters").setAttribute("aria-label",i?"Project filters":"Filtres des projets");
 let matching=portfolio.projects.filter(p=>filter==="all"||p[4].includes(filter));
 let visible=filter==="all"&&!expanded?matching.filter(p=>featured.includes(p[0])):matching;
-$("#project-grid").innerHTML=visible.map(p=>'<article class="project-card"><div class="project-cover" aria-hidden="true"><strong>'+p[0]+'</strong><small>'+esc(p[1])+'</small></div><div class="project-body"><small>'+esc(p[1]+' / '+p[2])+'</small><h3>'+esc(p[3])+'</h3><p>'+esc(p[5+i])+'</p><details data-project="'+p[0]+'" '+(projectOpened.has(p[0])?"open":"")+'><summary>'+esc(t.details)+' ↗</summary><p>'+esc(t.role)+'</p>'+list(p[7+i])+'</details></div></article>').join("");
+$("#project-grid").innerHTML=visible.map(p=>'<article class="project-card"><div class="project-cover" aria-hidden="true"><strong>'+p[0]+'</strong><small>'+esc(p[1])+'</small></div><div class="project-body"><small>'+esc(p[1]+' / '+p[2])+'</small><h3>'+esc(i ? p[3] : (p[9] ?? p[3]))+'</h3><p>'+esc(p[5+i])+'</p><details data-project="'+p[0]+'" '+(projectOpened.has(p[0])?"open":"")+'><summary>'+esc(t.details)+' ↗</summary><p>'+esc(t.role)+'</p>'+list(p[7+i])+'</details></div></article>').join("");
 $$("[data-project]").forEach(el=>el.addEventListener("toggle",()=>el.open?projectOpened.add(el.dataset.project):projectOpened.delete(el.dataset.project)));
 $("#project-status").textContent=visible.length+" / "+matching.length+" "+t.count;
 $("#all-projects").hidden=filter!=="all";
@@ -114,7 +114,7 @@ if(dialog){
   if(!p)return;
   e.preventDefault();returnFocus=summary;
   const i=lang==="fr"?0:1,t=portfolio.labels[lang];
-  dialog.querySelector("[data-dialog-content]").innerHTML='<p class="eyebrow">'+esc(p[1]+" / "+p[2])+'</p><h2 id="project-dialog-title">'+esc(p[3])+'</h2><p class="muted">'+esc(p[5+i])+'</p><h3>'+esc(t.role)+'</h3>'+list(p[7+i])+tags(p[4].map(c=>t[c]));
+  dialog.querySelector("[data-dialog-content]").innerHTML='<p class="eyebrow">'+esc(p[1]+" / "+p[2])+'</p><h2 id="project-dialog-title">'+esc(i ? p[3] : (p[9] ?? p[3]))+'</h2><p class="muted">'+esc(p[5+i])+'</p><h3>'+esc(t.role)+'</h3>'+list(p[7+i])+tags(p[4].map(c=>t[c]));
   dialog.querySelector("[data-close-dialog]").setAttribute("aria-label",i?"Close":"Fermer");
   dialog.showModal();
  });
