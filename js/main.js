@@ -49,7 +49,9 @@ function showCareerLogo(wrap,img){
 function logos(){
  const targets=[...$$("[data-org]").map(el=>[el.dataset.org,el.querySelector(".org")]),...$$(".degree").map(el=>[el.querySelector("h3+p")?.textContent,el.querySelector("h3")])];
  targets.forEach(([name,anchor])=>{
-  if(!anchor||!orgLogos[name]||anchor.parentElement.querySelector(".org-logo-wrap"))return;
+  if(!anchor||!orgLogos[name])return;
+  const slot=anchor.closest(".career-summary")?.querySelector(".career-logo");
+  if((slot??anchor.parentElement).querySelector(".org-logo-wrap"))return;
   const wrap=document.createElement("span");wrap.className="org-logo-wrap";wrap.hidden=true;
   const img=new Image();img.className="org-logo";img.alt="";img.decoding="async";img.referrerPolicy="no-referrer";
   img.addEventListener("load",()=>{
@@ -59,7 +61,10 @@ function logos(){
    wrap.hidden=false;
   },{once:true});
   img.addEventListener("error",()=>wrap.remove(),{once:true});
-  wrap.append(img);anchor.before(wrap);img.src=orgLogos[name];
+  wrap.append(img);
+  if(slot)slot.append(wrap);
+  else anchor.before(wrap);
+  img.src=orgLogos[name];
  });
 }
 
@@ -101,7 +106,7 @@ $("nav").setAttribute("aria-label",i?"Main navigation":"Navigation principale");
 $$("[data-t]").forEach(el=>{if(t[el.dataset.t])el.textContent=t[el.dataset.t]});
 $$("[data-lang]").forEach(el=>el.setAttribute("aria-pressed",String(el.dataset.lang===lang)));
 if($("#bio"))$("#bio").innerHTML=portfolio.bio[lang].map(s=>"<p>"+esc(s)+"</p>").join("");
-if($("#career"))$("#career").innerHTML=portfolio.experiences.map(e=>'<details data-org="'+esc(e[0])+'" '+(opened.has(e[0])?"open":"")+'><summary class="career-summary"><small>'+esc(e[1][i])+'</small><span><span class="org">'+esc(e[0])+'</span><span class="role">'+esc(e[2][i])+'</span></span><span class="toggle" aria-hidden="true"></span></summary><div class="career-content">'+list(e[3+i])+tags(e[5])+'</div></details>').join("");
+if($("#career"))$("#career").innerHTML=portfolio.experiences.map(e=>'<details data-org="'+esc(e[0])+'" '+(opened.has(e[0])?"open":"")+'><summary class="career-summary"><span class="career-logo" aria-hidden="true"></span><span class="career-heading"><span class="org">'+esc(e[0])+'</span><span class="career-meta"><span class="role">'+esc(e[2][i])+'</span><small class="career-date">'+esc(e[1][i])+'</small></span></span><span class="toggle" aria-hidden="true"></span></summary><div class="career-content">'+list(e[3+i])+tags(e[5])+'</div></details>').join("");
 $$("[data-org]").forEach(el=>el.addEventListener("toggle",()=>el.open?opened.add(el.dataset.org):opened.delete(el.dataset.org)));
 if($("#athletic-list"))$("#athletic-list").innerHTML=portfolio.athletic[lang].map(s=>"<li>"+esc(s)+"</li>").join("");
 if($("#degrees"))$("#degrees").innerHTML=portfolio.degrees.map(d=>'<article class="degree"><div><small>'+esc(d[0])+'</small><small>'+esc(Array.isArray(d[1])?d[1][i]:d[1])+'</small></div><div><h3>'+esc(d[3][i])+'</h3><p>'+esc(d[2])+'</p>'+tags(d[4].split(" · "))+'</div></article>').join("");
