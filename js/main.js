@@ -64,7 +64,7 @@ photos();
 function render(){
 const t=portfolio.labels[lang],i=lang==="fr"?0:1;
 document.documentElement.lang=lang;
-$("[data-fr-text]").forEach(el=>el.textContent=i?el.dataset.enText:el.dataset.frText);
+$$("[data-fr-text]").forEach(el=>el.textContent=i?el.dataset.enText:el.dataset.frText);
 $$("[data-profile-label]").forEach(el=>el.textContent=i?"Profile":"Profil");
 $$("[data-project-count]").forEach(el=>el.textContent=i?"Selected work":"Réalisations sélectionnées");
 const page=document.body.dataset.page;if(page){const title=page==="home"?"Professional Portfolio":(t[page]||page);document.title="Salim BOUSHITA | "+title;}
