@@ -481,81 +481,108 @@ const portfolio = {
   ],
   "skills": [
     [
-      "Sport Business",
-      "Compréhension des enjeux stratégiques, économiques et institutionnels des organisations sportives.",
-      "Understanding the strategic, economic and institutional challenges of sports organisations.",
+      "Sport Governance",
+      "Suivi des conventions entre le CNOM et les fédérations sportives pour accompagner les athlètes marocains dans leur préparation et leur parcours de qualification pour Paris 2024.",
+      "Monitoring agreements between the CNOM and sports federations to support Moroccan athletes preparing and qualifying for Paris 2024.",
       [
-        "Sport Governance",
-        "Strategic Management",
-        "Sport Economics",
-        "Institutional Relations"
+        "Institutional relations",
+        "Agreement monitoring",
+        "Athlete support"
       ],
-      "business"
+      "development",
+      "Gouvernance du sport",
+      [
+        "Relations institutionnelles",
+        "Suivi des conventions",
+        "Accompagnement des athlètes"
+      ]
     ],
     [
       "Project Management",
-      "Structuration, planification et suivi de projets, de leur conception à leur évaluation. Connaissances en gestion budgétaire et gestion des risques.",
-      "Project structuring, planning and monitoring, from conception to evaluation. Knowledge of budgeting and risk management.",
+      "Planification des étapes, suivi des échéances et coordination des interlocuteurs pour préparer les compétitions avec les clubs organisateurs.",
+      "Planning milestones, tracking deadlines and coordinating stakeholders to prepare competitions with host clubs.",
       [
-        "Project Planning",
-        "Budget Management",
-        "Resource Management",
-        "Risk Management",
-        "Reporting"
+        "Planning",
+        "Deadline tracking",
+        "Stakeholder coordination"
       ],
-      "all"
+      "events",
+      "Gestion de projet",
+      [
+        "Planification",
+        "Suivi des échéances",
+        "Coordination des interlocuteurs"
+      ]
     ],
     [
       "Operations Management",
-      "Coordination des ressources, des flux et des processus nécessaires au bon fonctionnement des activités.",
-      "Coordination of resources, flows and processes to support effective operations.",
+      "Gestion de la marketplace fédérale et de la boutique Shopify PureBreeze, avec suivi des commandes, des stocks et des expéditions, et coordination avec les fournisseurs.",
+      "Managing the federation marketplace and PureBreeze Shopify store, tracking orders, inventory and shipments, and coordinating with suppliers.",
       [
+        "Order management",
+        "Inventory tracking",
         "Logistics",
-        "Order Management",
-        "Inventory Management",
-        "Supplier Coordination",
-        "Operational Performance"
+        "Supplier relations"
       ],
-      "operations"
+      "operations",
+      "Gestion des opérations",
+      [
+        "Gestion des commandes",
+        "Suivi des stocks",
+        "Logistique",
+        "Relations fournisseurs"
+      ]
     ],
     [
-      "Event Management",
-      "Organisation et coordination des événements sportifs dans leurs dimensions administratives, logistiques et communicationnelles.",
-      "Organisation and coordination of sporting events across administrative, logistics and communication activities.",
+      "Sports Event Management",
+      "Préparation opérationnelle des compétitions nationales de squash avec les clubs organisateurs, de la coordination des officiels au suivi des besoins en hébergement, matériel et dotations.",
+      "Preparing national squash competitions with host clubs, from coordinating officials to tracking accommodation, equipment and supplies.",
       [
-        "Event Planning",
-        "Competition Management",
-        "Event Logistics",
-        "Event Communication",
-        "Brand Activation"
+        "Competition organisation",
+        "Event logistics",
+        "Officials coordination"
       ],
-      "events"
+      "events",
+      "Événementiel sportif",
+      [
+        "Organisation de compétitions",
+        "Logistique événementielle",
+        "Coordination des officiels"
+      ]
     ],
     [
       "Sport Development",
-      "Accompagnement des acteurs du sport et contribution au développement des organisations et de la pratique sportive.",
-      "Supporting sports stakeholders and contributing to organisational and participation development.",
+      "Organisation de visites du musée et de la bibliothèque olympiques et animation d’ateliers pédagogiques pour faire découvrir l’olympisme marocain à des scolaires, des athlètes et des professionnels du sport.",
+      "Organising visits to the Olympic museum and library and leading educational workshops on Morocco’s Olympic history for school groups, athletes and sports professionals.",
       [
-        "Territorial Development",
-        "Federation Development",
-        "Club Support",
-        "Sport Funding",
-        "Olympic Education"
+        "Olympic education",
+        "Visit organisation",
+        "Workshop facilitation"
       ],
-      "development"
+      "development",
+      "Développement du sport",
+      [
+        "Éducation olympique",
+        "Organisation de visites",
+        "Animation d’ateliers"
+      ]
     ],
     [
-      "Sports Marketing",
-      "Développement de la visibilité, du positionnement et de la performance marketing des organisations.",
-      "Developing organisational visibility, positioning and marketing performance.",
+      "Sports Marketing and Communications",
+      "Couverture des compétitions internationales de squash sur les réseaux sociaux et activation du partenariat équipementier sur le terrain, avec des stands, des ateliers et des essais de matériel.",
+      "Covering international squash competitions on social media and supporting equipment partner activations through stands, workshops and equipment trials.",
       [
-        "Marketing Strategy",
-        "Sponsorship Activation",
-        "Digital Marketing",
-        "Paid Media",
-        "Performance Analytics"
+        "Event communications",
+        "Social media",
+        "Partnership activation"
       ],
-      "marketing"
+      "marketing",
+      "Marketing et communication sportive",
+      [
+        "Communication événementielle",
+        "Réseaux sociaux",
+        "Activation de partenariat"
+      ]
     ]
   ],
   "athletic": {
@@ -573,10 +600,15 @@ const portfolio = {
     ]
   },
   "cross": [
-    "Business Development",
-    "E-commerce Management",
-    "Customer Experience",
-    "Paid Media",
-    "Performance Analytics"
+    "Market analysis and positioning",
+    "Paid acquisition and performance analysis",
+    "Customer experience",
+    "Advanced Excel"
+  ],
+  "crossFr": [
+    "Analyse de marché et positionnement",
+    "Acquisition payante et analyse des performances",
+    "Expérience client",
+    "Excel avancé"
   ]
 };
