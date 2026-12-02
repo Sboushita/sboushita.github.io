@@ -13,7 +13,7 @@ const cats=["all","events","development","operations","business","marketing","di
 const featured=["01","04","07","10","11","15"];
 if(cats.includes(initialFilter)){filter=initialFilter;expanded=true;}
 
-const orgLogos={"easyGym":"easygym-vector-logo.png","PureBreeze":"Logo_monogramme_principal.png","Fédération Française de Squash":"logo-ffsquash.webp","Comité National Olympique Marocain":"logo-cnom.webp","Sports Management School":"https://static.wixstatic.com/media/2565f3_65f94f02075f4db0bdc362c7d01c7720~mv2.png","Université Paris Nanterre":"logo-nanterre.webp","Institut Royal de Formation des Cadres":"logo-irfc.webp","Institut des Sciences du Sport":"https://www.wadifapublic.ma/logos/9d8dc5b9-b4d5-42e4-8273-d0a0fe4be201.png"};
+const orgLogos={"easyGym":"easygym-vector-logo.png","PureBreeze":"Logo_monogramme_principal.png","Fédération Française de Squash":"logo-ffsquash.webp","Comité National Olympique Marocain":"logo-cnom.webp","Sports Management School":"logo-sms.webp","Université Paris Nanterre":"logo-nanterre.webp","Institut Royal de Formation des Cadres":"logo-irfc.webp","Institut des Sciences du Sport":"logo-iss.webp"};
 function showCareerLogo(wrap,img){
  const canvas=document.createElement("canvas");
  const scale=Math.min(1,240/Math.max(img.naturalWidth,img.naturalHeight));
