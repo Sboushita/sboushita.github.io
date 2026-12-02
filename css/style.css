@@ -213,3 +213,15 @@ body[data-page=home] main>section.hero{padding-top:clamp(35px,6vw,85px);padding-
 body[data-page="home"] .hero-visual.portrait-frame{display:block;position:relative;width:min(100%,400px);height:auto;max-height:none;max-width:none;aspect-ratio:auto;margin-inline:auto;border:0;border-radius:0;background:transparent;box-shadow:none;overflow:visible;isolation:auto}
 body[data-page="home"] .portrait-original{display:block;width:100%;height:auto;max-height: min(68vh,660px);object-fit:contain;object-position:center top;mask-image:linear-gradient(to bottom,#000 0%,#000 85%,transparent 100%);-webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 85%,transparent 100%)}
 @media(max-width:850px){body[data-page="home"] .hero-visual.portrait-frame{width:min(100%,310px)}body[data-page="home"] .portrait-original{max-height:none}}
+
+main p:not(.eyebrow, .hero-title, .sr-only),
+#project-dialog p:not(.eyebrow) {
+  text-align: start;
+}
+@media (min-width: 851px) {
+  main p:not(.eyebrow, .hero-title, .sr-only),
+  #project-dialog p:not(.eyebrow) {
+    text-align: justify;
+    hyphens: auto;
+  }
+}
