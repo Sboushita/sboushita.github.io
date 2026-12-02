@@ -10,6 +10,21 @@
 <link rel="stylesheet" href="css/style.css?v=11">
 <script src="js/translations.js?v=3" defer></script>
 <script src="js/main.js?v=12" defer></script>
+<style>
+#skills {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+#skills > .skill {
+  grid-column: auto;
+  min-width: 0;
+}
+@media (max-width: 850px) {
+  #skills { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 580px) {
+  #skills { grid-template-columns: minmax(0, 1fr); }
+}
+</style>
 </head>
 <body data-page="expertise">
 <a class="skip" href="#content" data-t="skip">Aller au contenu</a>
