@@ -227,282 +227,208 @@ const portfolio = {
       "01",
       "FFSquash",
       "2024–2025",
-      "National Competition Management",
+      "National squash competitions",
       [
         "events",
-        "operations"
-      ],
-      "Coordination des championnats nationaux.",
-      "Coordination of national championships.",
-      [
-        "Inscriptions, qualifications et repêchages",
-        "Application des règlements et suivi logistique"
-      ],
-      [
-        "Registration, qualifications and replacement entries",
-        "Regulatory compliance and logistics monitoring"
-      ]
-    ],
-    [
-      "02",
-      "FFSquash",
-      "2025",
-      "International Sports Event Communication",
-      [
-        "events",
-        "marketing",
-        "digital"
-      ],
-      "Couverture digitale des compétitions internationales.",
-      "Digital coverage of international competitions.",
-      [
-        "Gestion des réseaux sociaux pendant les Championnats d’Europe et le French Junior Open",
-        "Diffusion d’informations pendant les événements"
-      ],
-      [
-        "Social media management during the European Championships and French Junior Open",
-        "Event-time information sharing"
-      ]
-    ],
-    [
-      "03",
-      "FFSquash",
-      "2024–2025",
-      "Club & Federation Development",
-      [
+        "operations",
         "development",
-        "business",
-        "operations"
+        "business"
       ],
-      "Accompagnement des clubs organisateurs.",
-      "Support for host clubs.",
+      "Contribution à l’organisation des compétitions nationales, du Championnat de France Élite aux Interclubs N1, N2 et N3.",
+      "Support for national competitions, from the French Elite Championship to the N1, N2 and N3 interclub leagues.",
       [
-        "Suivi des cahiers des charges et des échéances",
-        "Coordination des interlocuteurs fédéraux et des clubs"
+        "Suivi des inscriptions, des qualifications et des repêchages.",
+        "Suivi des cahiers des charges avec les clubs et coordination des besoins en hébergement, matériel et dotations selon les épreuves.",
+        "Coordination des officiels : juges-arbitres, délégués fédéraux…"
       ],
       [
-        "Monitoring event specifications and deadlines",
-        "Coordination of federation and club stakeholders"
-      ]
+        "Tracking registrations, qualifications and replacement entries.",
+        "Monitoring event requirements with host clubs and coordinating accommodation, equipment and supplies as needed.",
+        "Coordination of officials, including referees and federation delegates."
+      ],
+      "Organisation des compétitions nationales de squash"
     ],
     [
       "04",
       "FFSquash",
       "2024–2025",
-      "Digital Communication & Content Management",
+      "FFSquash sports communications",
       [
         "marketing",
-        "digital"
+        "digital",
+        "events"
       ],
-      "Communication digitale et contenus fédéraux.",
-      "Digital communication and federation content.",
+      "Actualisation du site fédéral, rédaction de newsletters et contribution à la couverture des compétitions internationales.",
+      "Federation website updates, newsletter writing and support for international competition coverage.",
       [
-        "Gestion des réseaux sociaux et rédaction des newsletters",
-        "Actualisation du site fédéral et des palmarès"
+        "Mise à jour des pages et publication des informations de compétition, des modalités d’inscription aux résultats et aux photos des podiums.",
+        "Rédaction de newsletters sur l’actualité sportive de la Fédération.",
+        "French Junior Open et Championnats d’Europe individuels : publication des résultats, gestion des interviews et partage des temps forts en stories."
       ],
       [
-        "Social media management and newsletter writing",
-        "Federation website and competition record updates"
-      ]
+        "Page updates and competition information, from registration details to results and podium photos.",
+        "Writing newsletters on federation sports news.",
+        "French Junior Open and European Individual Championships: posting results, managing interviews and sharing highlights in stories."
+      ],
+      "Communication sportive de la FFSquash"
     ],
     [
       "05",
       "FFSquash",
       "2024–2025",
-      "Federation Marketplace & Logistics",
+      "Federation marketplace operations",
       [
         "operations",
         "digital"
       ],
-      "Gestion des flux de la marketplace fédérale.",
-      "Federation marketplace operations.",
+      "Gestion de l’interface de la marketplace fédérale et suivi des commandes jusqu’à leur expédition.",
+      "Management of the federation marketplace and tracking orders through to shipment.",
       [
-        "Commandes, stocks et expéditions",
-        "Coordination du matériel et des dotations"
+        "Administration de la boutique en ligne.",
+        "Suivi des commandes et des stocks, préparation des colis et gestion des expéditions.",
+        "Relations fournisseurs"
       ],
       [
-        "Orders, stock and shipping",
-        "Equipment and allocation coordination"
-      ]
+        "Online store administration.",
+        "Order and inventory tracking, parcel preparation and shipment management.",
+        "Supplier relations"
+      ],
+      "Gestion de la marketplace fédérale"
     ],
     [
       "06",
       "FFSquash",
       "2024–2025",
-      "Sponsorship & Brand Activation",
+      "Equipment partner activation",
       [
         "business",
         "marketing",
         "events"
       ],
-      "Contribution à l’activation du partenariat équipementier.",
-      "Contribution to equipment partner activation.",
+      "Contribution à la mise en œuvre du partenariat équipementier lors des compétitions de squash.",
+      "Support for equipment partner activations at squash competitions.",
       [
-        "Activation lors des compétitions fédérales",
-        "Coordination des dotations associées"
+        "Préparation et suivi des dotations de l’équipementier.",
+        "Contribution à la mise en place de stands, d’ateliers et d’essais de matériel pendant les compétitions."
       ],
       [
-        "Activation during federation competitions",
-        "Coordination of associated equipment allocations"
-      ]
+        "Preparation and tracking of equipment allocations from the partner.",
+        "Support for stands, workshops and equipment trials during competitions."
+      ],
+      "Activation du partenariat équipementier"
     ],
     [
       "07",
       "CNOM",
       "2023",
-      "Road to Paris 2024",
+      "Olympic preparation and qualification for Paris 2024",
       [
         "development",
         "business"
       ],
-      "Suivi des parcours de qualification olympique.",
-      "Monitoring Olympic qualification pathways.",
+      "Contribution au suivi des qualifications et des conventions entre le CNOM et les fédérations pour accompagner les athlètes marocains.",
+      "Support for monitoring qualification pathways and agreements between the CNOM and national federations to assist Moroccan athletes.",
       [
-        "Analyse des performances sportives",
-        "Production de synthèses et outils de suivi"
+        "Suivi des parcours de qualification et préparation de présentations hebdomadaires.",
+        "Échanges avec les fédérations sur le suivi médical et la préparation mentale et sportive.",
+        "Analyse des pièces et transmission des dossiers au service financier."
       ],
       [
-        "Sports performance analysis",
-        "Preparation of summaries and monitoring tools"
-      ]
-    ],
-    [
-      "08",
-      "CNOM",
-      "2023",
-      "Sport Governance & Federation Support",
-      [
-        "business",
-        "development"
+        "Tracking qualification pathways and preparing weekly presentations.",
+        "Liaising with federations on medical support, mental preparation and training.",
+        "Reviewing documents and forwarding files to the finance department."
       ],
-      "Suivi des projets et relations institutionnelles.",
-      "Federation project monitoring and institutional relations.",
-      [
-        "Suivi des conventions de financement",
-        "Coordination avec les fédérations nationales"
-      ],
-      [
-        "Monitoring funding agreements",
-        "Coordination with national federations"
-      ]
+      "Préparation et qualifications olympiques pour Paris 2024"
     ],
     [
       "10",
       "CNOM",
       "2023",
-      "Olympic Education & Promotion",
+      "Olympic visits and workshops",
       [
         "development"
       ],
-      "Éducation et promotion de l’olympisme.",
-      "Olympic education and promotion.",
+      "Organisation de visites pédagogiques pour faire découvrir l’histoire de l’olympisme marocain à des scolaires, des athlètes et des professionnels du sport.",
+      "Educational visits introducing school groups, athletes and sports professionals to Moroccan Olympic history.",
       [
-        "Organisation de visites olympiques",
-        "Animation d’ateliers auprès de différents publics"
+        "Visite du musée et de la bibliothèque olympiques et présentation de l’histoire du sport olympique marocain.",
+        "Ateliers pédagogiques"
       ],
       [
-        "Organisation of Olympic visits",
-        "Educational workshops for different audiences"
-      ]
+        "Tours of the Olympic museum and library and an introduction to Moroccan Olympic sporting history.",
+        "Educational workshops"
+      ],
+      "Visites et ateliers olympiques"
     ],
     [
       "11",
       "easyGym",
       "2024",
-      "Multi-site Customer Experience",
+      "Customer experience across five easyGym clubs",
       [
         "operations",
         "business"
       ],
-      "Expérience client dans cinq clubs parisiens.",
-      "Customer experience across five Paris clubs.",
+      "Accompagnement des prospects et des adhérents et contribution à l’amélioration du parcours client dans cinq clubs parisiens.",
+      "Support for prospective and existing members and improvements to the customer journey across five Paris clubs.",
       [
-        "Accueil, conseil commercial et fidélisation",
-        "Gestion des réclamations"
+        "Identification des besoins des prospects et présentation des offres adaptées.",
+        "Réponse aux demandes des adhérents et contribution à la fidélisation.",
+        "Audits en club pour analyser le parcours client, de l’entrée à la sortie, et identifier les points à améliorer."
       ],
       [
-        "Reception, sales advice and customer retention",
-        "Complaint management"
-      ]
-    ],
-    [
-      "12",
-      "easyGym",
-      "2024",
-      "Service Quality & Operational Improvement",
-      [
-        "operations"
+        "Identifying prospective members’ needs and presenting suitable offers.",
+        "Responding to member enquiries and supporting retention.",
+        "Club audits to assess the customer journey from arrival to departure and identify improvements."
       ],
-      "Contribution à la qualité du service.",
-      "Contribution to service quality.",
-      [
-        "Coordination du traitement des demandes avec les équipes opérationnelles",
-        "Recherche de solutions aux situations complexes"
-      ],
-      [
-        "Coordination of customer requests with operational teams",
-        "Finding solutions to complex situations"
-      ]
+      "Expérience client dans cinq clubs easyGym"
     ],
     [
       "13",
       "PureBreeze",
       "2026",
-      "Entrepreneurship & Business Development",
+      "Creation and launch of the PureBreeze store",
       [
         "digital",
-        "marketing"
-      ],
-      "Construction de l’offre e-commerce.",
-      "Development of the e-commerce offering.",
-      [
-        "Étude de marché et analyse concurrentielle",
-        "Positionnement et sélection des produits"
-      ],
-      [
-        "Market research and competitive analysis",
-        "Positioning and product selection"
-      ]
-    ],
-    [
-      "14",
-      "PureBreeze",
-      "2026",
-      "E-commerce Development & Operations",
-      [
-        "digital",
+        "marketing",
         "operations"
       ],
-      "Développement et gestion de la boutique Shopify.",
-      "Shopify store development and management.",
+      "Développement d’une offre e-commerce, de l’étude de marché au lancement de la boutique Shopify.",
+      "Development of an e-commerce offer, from market research to the launch of the Shopify store.",
       [
-        "Gestion du catalogue et suivi des commandes",
-        "Coordination des fournisseurs"
+        "Analyse de la concurrence et évaluation des produits selon les critères de sélection de PureBreeze.",
+        "Sélection des produits, définition du positionnement et fixation des prix.",
+        "Configuration de la boutique et mise en ligne des fiches produits.",
+        "Suivi des commandes et coordination avec les fournisseurs."
       ],
       [
-        "Catalogue and order management",
-        "Supplier coordination"
-      ]
+        "Competitor analysis and product assessment against PureBreeze’s selection criteria.",
+        "Product selection, positioning and pricing.",
+        "Shopify store setup and product listings.",
+        "Order tracking and supplier coordination."
+      ],
+      "Création et lancement de la boutique PureBreeze"
     ],
     [
       "15",
       "PureBreeze",
       "2026",
-      "Digital Acquisition & Performance Marketing",
+      "Digital acquisition and performance tracking",
       [
         "digital",
         "marketing"
       ],
-      "Acquisition digitale et analyse de la performance.",
-      "Digital acquisition and performance analysis.",
+      "Gestion de campagnes publicitaires payantes et analyse de leurs performances commerciales.",
+      "Paid advertising campaign management and analysis of commercial performance.",
       [
-        "Gestion des campagnes Paid Ads",
-        "Suivi des KPIs et analyse des performances"
+        "Mise en ligne et suivi des campagnes d’acquisition pour la boutique Shopify.",
+        "Suivi du CPM (coût pour mille impressions), du CTR (taux de clic) et du CPC (coût par clic), ainsi que des conversions et des ventes."
       ],
       [
-        "Paid Ads campaign management",
-        "KPI tracking and performance analysis"
-      ]
+        "Launching and monitoring acquisition campaigns for the Shopify store.",
+        "Tracking CPM (cost per thousand impressions), CTR (click-through rate), CPC (cost per click), conversions and sales."
+      ],
+      "Acquisition digitale et suivi des performances"
     ]
   ],
   "degrees": [
