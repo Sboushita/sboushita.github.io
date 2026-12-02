@@ -78,8 +78,8 @@ if($("#career"))$("#career").innerHTML=portfolio.experiences.map(e=>'<details da
 $$("[data-org]").forEach(el=>el.addEventListener("toggle",()=>el.open?opened.add(el.dataset.org):opened.delete(el.dataset.org)));
 if($("#athletic-list"))$("#athletic-list").innerHTML=portfolio.athletic[lang].map(s=>"<li>"+esc(s)+"</li>").join("");
 if($("#degrees"))$("#degrees").innerHTML=portfolio.degrees.map(d=>'<article class="degree"><div><small>'+esc(d[0])+'</small><small>'+esc(Array.isArray(d[1])?d[1][i]:d[1])+'</small></div><div><h3>'+esc(d[3][i])+'</h3><p>'+esc(d[2])+'</p>'+tags(d[4].split(" · "))+'</div></article>').join("");
-if($("#skills"))$("#skills").innerHTML=portfolio.skills.map((s,n)=>'<article class="skill"><small>0'+(n+1)+'</small><h3>'+esc(s[0])+'</h3><p>'+esc(s[1+i])+'</p>'+tags(s[3])+'<a href="projects.html?filter='+s[4]+'" data-related="'+s[4]+'">'+esc(t.related)+'</a></article>').join("");
-if($("#cross-skills"))$("#cross-skills").innerHTML=portfolio.cross.map(s=>"<span>"+esc(s)+"</span>").join("");
+if($("#skills"))$("#skills").innerHTML=portfolio.skills.map((s,n)=>'<article class="skill"><small>0'+(n+1)+'</small><h3>'+esc(i ? s[0] : (s[5] ?? s[0]))+'</h3><p>'+esc(s[1+i])+'</p>'+tags(i ? s[3] : (s[6] ?? s[3]))+'<a href="projects.html?filter='+s[4]+'" data-related="'+s[4]+'">'+esc(t.related)+'</a></article>').join("");
+if($("#cross-skills"))$("#cross-skills").innerHTML=(i ? portfolio.cross : (portfolio.crossFr ?? portfolio.cross)).map(s=>"<span>"+esc(s)+"</span>").join("");
 renderProjects();
 photos();
 logos();
