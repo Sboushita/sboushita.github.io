@@ -387,25 +387,6 @@ const portfolio = {
       ]
     ],
     [
-      "09",
-      "CNOM",
-      "2023",
-      "International Delegation Management",
-      [
-        "operations"
-      ],
-      "Préparation administrative des délégations.",
-      "Administrative preparation of delegations.",
-      [
-        "Gestion des inscriptions aux compétitions internationales",
-        "Participation à la préparation organisationnelle"
-      ],
-      [
-        "Registration for international competitions",
-        "Contribution to organisational preparation"
-      ]
-    ],
-    [
       "10",
       "CNOM",
       "2023",
