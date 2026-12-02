@@ -24,13 +24,40 @@ function attachPhoto(el,file,fr,en){
  img.src=file;
 }
 const orgLogos={"easyGym":"easygym-vector-logo.png","PureBreeze":"Logo_monogramme_principal.png","Fédération Française de Squash":"logo-ffsquash.webp","Comité National Olympique Marocain":"logo-cnom.webp","Sports Management School":"https://static.wixstatic.com/media/2565f3_65f94f02075f4db0bdc362c7d01c7720~mv2.png","Université Paris Nanterre":"logo-nanterre.webp","Institut Royal de Formation des Cadres":"logo-irfc.webp","Institut des Sciences du Sport":"https://www.wadifapublic.ma/logos/9d8dc5b9-b4d5-42e4-8273-d0a0fe4be201.png"};
+function showCareerLogo(wrap,img){
+ const canvas=document.createElement("canvas");
+ const scale=Math.min(1,240/Math.max(img.naturalWidth,img.naturalHeight));
+ canvas.width=Math.max(1,Math.round(img.naturalWidth*scale));
+ canvas.height=Math.max(1,Math.round(img.naturalHeight*scale));
+ const context=canvas.getContext("2d");
+ if(!context)return;
+ context.drawImage(img,0,0,canvas.width,canvas.height);
+ const pixels=context.getImageData(0,0,canvas.width,canvas.height);
+ const rgba=pixels.data;
+ for(let i=0;i<rgba.length;i+=4){
+  const light=Math.min(rgba[i],rgba[i+1],rgba[i+2]);
+  const spread=Math.max(rgba[i],rgba[i+1],rgba[i+2])-light;
+  if(light>225&&spread<18)rgba[i+3]*=Math.max(0,1-(light-225)/18);
+ }
+ context.putImageData(pixels,0,0);
+ canvas.className=img.className;
+ canvas.setAttribute("aria-hidden","true");
+ img.replaceWith(canvas);
+ wrap.classList.add("logo-transparent");
+}
+
 function logos(){
  const targets=[...$$("[data-org]").map(el=>[el.dataset.org,el.querySelector(".org")]),...$$(".degree").map(el=>[el.querySelector("h3+p")?.textContent,el.querySelector("h3")])];
  targets.forEach(([name,anchor])=>{
   if(!anchor||!orgLogos[name]||anchor.parentElement.querySelector(".org-logo-wrap"))return;
   const wrap=document.createElement("span");wrap.className="org-logo-wrap";wrap.hidden=true;
   const img=new Image();img.className="org-logo";img.alt="";img.decoding="async";img.referrerPolicy="no-referrer";
-  img.addEventListener("load",()=>{wrap.hidden=false},{once:true});
+  img.addEventListener("load",()=>{
+   if(anchor.closest(".career-summary")&&new URL(img.src).origin===location.origin){
+    showCareerLogo(wrap,img);
+   }
+   wrap.hidden=false;
+  },{once:true});
   img.addEventListener("error",()=>wrap.remove(),{once:true});
   wrap.append(img);anchor.before(wrap);img.src=orgLogos[name];
  });
