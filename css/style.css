@@ -46,8 +46,12 @@ body[data-page] main>section{min-height:calc(100svh - 160px);border-bottom:0}
 @keyframes name-enter{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
 @media(prefers-reduced-motion:no-preference){
 body[data-page] main>section{animation:page-enter .42s ease-out both}
-.hero h1 span,.hero h1 strong{animation:name-enter .5s ease-out both}
-.hero h1 strong{animation-delay:.08s}
+body[data-page="home"] main > .hero { animation: none; }
+.hero h1 span,
+.hero h1 strong,
+.hero .portrait-original { animation: name-enter 260ms ease-out both; }
+.hero h1 strong { animation-delay: 30ms; }
+.hero .portrait-original { animation-delay: 40ms; }
 .project-card{transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease}
 .project-card:hover{transform:translateY(-4px);box-shadow:0 12px 30px #0003}
 .career-summary,.skill{transition:background .2s ease}
@@ -327,3 +331,20 @@ body[data-page="projects"] .project-body > p {
 #contact .buttons { align-items: flex-start; }
 .contact-email > a { display: block; margin-top: 6px; overflow-wrap: anywhere; }
 .contact-email > a:hover { text-decoration: underline; }
+
+/* Experience cards */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (interpolate-size: allow-keywords) and selector(details::details-content) {
+    #career details { interpolate-size: allow-keywords; }
+    #career details::details-content {
+      block-size: 0;
+      overflow: clip;
+      transition: block-size 240ms ease, content-visibility 240ms allow-discrete;
+    }
+    #career details[open]::details-content { block-size: auto; }
+  }
+
+  @supports not ((interpolate-size: allow-keywords) and selector(details::details-content)) {
+    #career details[open] .career-content { animation: page-enter 200ms ease-out; }
+  }
+}
