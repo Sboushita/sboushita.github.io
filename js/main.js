@@ -13,15 +13,6 @@ const cats=["all","events","development","operations","business","marketing","di
 const featured=["01","04","07","10","11","15"];
 if(cats.includes(initialFilter)){filter=initialFilter;expanded=true;}
 
-// Authentic photo assets: retain existing visual until a local image loads.
-function attachPhoto(el,file,fr,en){
- if(!el||el.querySelector("img.real-photo")||el.dataset.loadingPhoto)return;
- el.dataset.loadingPhoto="1";
- const img=new Image();img.className="real-photo";img.alt=document.documentElement.lang==="en"?en:fr;img.dataset.altFr=fr;img.dataset.altEn=en;img.decoding="async";
- img.addEventListener("load",()=>{el.classList.add("has-photo");el.append(img);el.removeAttribute("aria-hidden")},{once:true});
- img.addEventListener("error",()=>delete el.dataset.loadingPhoto,{once:true});
- img.src=file;
-}
 const orgLogos={"easyGym":"easygym-vector-logo.png","PureBreeze":"Logo_monogramme_principal.png","Fédération Française de Squash":"logo-ffsquash.webp","Comité National Olympique Marocain":"logo-cnom.webp","Sports Management School":"https://static.wixstatic.com/media/2565f3_65f94f02075f4db0bdc362c7d01c7720~mv2.png","Université Paris Nanterre":"logo-nanterre.webp","Institut Royal de Formation des Cadres":"logo-irfc.webp","Institut des Sciences du Sport":"https://www.wadifapublic.ma/logos/9d8dc5b9-b4d5-42e4-8273-d0a0fe4be201.png"};
 function showCareerLogo(wrap,img){
  const canvas=document.createElement("canvas");
@@ -67,16 +58,6 @@ function logos(){
  });
 }
 
-
-
-function photos(){
- 
-
- 
- $$("[data-photo]").forEach(el=>attachPhoto(el,el.dataset.photo,el.dataset.fr,el.dataset.en));
- $$(".real-photo").forEach(img=>img.alt=document.documentElement.lang==="en"?img.dataset.altEn:img.dataset.altFr);
-}
-
 function renderProjects(){
 if(!$("#project-grid"))return;
 const t=portfolio.labels[lang], i=lang==="fr"?0:1;
@@ -84,22 +65,19 @@ $("#filters").innerHTML=cats.map(c=>'<button type="button" data-filter="'+c+'" a
 $("#filters").setAttribute("aria-label",i?"Project filters":"Filtres des projets");
 let matching=portfolio.projects.filter(p=>filter==="all"||p[4].includes(filter));
 let visible=filter==="all"&&!expanded?matching.filter(p=>featured.includes(p[0])):matching;
-$("#project-grid").innerHTML=visible.map(p=>'<article class="project-card"><div class="project-cover" aria-hidden="true"><strong>'+p[0]+'</strong><small>'+esc(p[1])+'</small></div><div class="project-body"><small>'+esc(p[1]+' / '+p[2])+'</small><h3>'+esc(i ? p[3] : (p[9] ?? p[3]))+'</h3><p>'+esc(p[5+i])+'</p><details data-project="'+p[0]+'" '+(projectOpened.has(p[0])?"open":"")+'><summary>'+esc(t.details)+' ↗</summary><p>'+esc(t.role)+'</p>'+list(p[7+i])+'</details></div></article>').join("");
+$("#project-grid").innerHTML=visible.map(p=>'<article class="project-card"><div class="project-body"><small>'+esc(p[1]+' / '+p[2])+'</small><h3>'+esc(i ? p[3] : (p[9] ?? p[3]))+'</h3><p>'+esc(p[5+i])+'</p><details data-project="'+p[0]+'" '+(projectOpened.has(p[0])?"open":"")+'><summary>'+esc(t.details)+' ↗</summary><p>'+esc(t.role)+'</p>'+list(p[7+i])+'</details></div></article>').join("");
 $$("[data-project]").forEach(el=>el.addEventListener("toggle",()=>el.open?projectOpened.add(el.dataset.project):projectOpened.delete(el.dataset.project)));
 $("#project-status").textContent=visible.length+" / "+matching.length+" "+t.count;
 $("#all-projects").hidden=filter!=="all";
 $("#all-projects").textContent=expanded?t.less:t.more;
-photos();
 }
 function render(){
 const t=portfolio.labels[lang],i=lang==="fr"?0:1;
 document.documentElement.lang=lang;
 $$("[data-fr-text]").forEach(el=>el.textContent=i?el.dataset.enText:el.dataset.frText);
 $$("[data-profile-label]").forEach(el=>el.textContent=i?"Profile":"Profil");
-$$("[data-project-count]").forEach(el=>el.textContent=i?"Selected work":"Réalisations sélectionnées");
 const page=document.body.dataset.page;if(page){const title=page==="home"?"Professional Portfolio":(t[page]||page);document.title="Salim BOUSHITA | "+title;}
 $$("[data-home-label]").forEach(el=>el.textContent=i?"Home":"Accueil");
-$$("[data-top-label]").forEach(el=>el.textContent=t.back);
 $("nav").setAttribute("aria-label",i?"Main navigation":"Navigation principale");
 $$("[data-t]").forEach(el=>{if(t[el.dataset.t])el.textContent=t[el.dataset.t]});
 $$("[data-lang]").forEach(el=>el.setAttribute("aria-pressed",String(el.dataset.lang===lang)));
@@ -111,14 +89,12 @@ if($("#degrees"))$("#degrees").innerHTML=portfolio.degrees.map(d=>'<article clas
 if($("#skills"))$("#skills").innerHTML=portfolio.skills.map((s,n)=>'<article class="skill"><small>0'+(n+1)+'</small><h3>'+esc(i ? s[0] : (s[5] ?? s[0]))+'</h3><p>'+esc(s[1+i])+'</p>'+tags(i ? s[3] : (s[6] ?? s[3]))+'<a href="projects.html?filter='+s[4]+'" data-related="'+s[4]+'">'+esc(t.related)+'</a></article>').join("");
 if($("#cross-skills"))$("#cross-skills").innerHTML=(i ? portfolio.cross : (portfolio.crossFr ?? portfolio.cross)).map(s=>"<span>"+esc(s)+"</span>").join("");
 renderProjects();
-photos();
 logos();
 try{localStorage.setItem("portfolio-language",lang)}catch{}
 }
 $$("[data-lang]").forEach(b=>b.addEventListener("click",()=>{lang=b.dataset.lang;render()}));
 $("#filters")?.addEventListener("click",e=>{const b=e.target.closest("[data-filter]");if(!b)return;filter=b.dataset.filter;renderProjects();const next=$('[data-filter="'+filter+'"]');if(next)next.focus()});
 $("#all-projects")?.addEventListener("click",()=>{expanded=!expanded;renderProjects()});
-$("#skills")?.addEventListener("click",e=>{const a=e.target.closest("[data-related]");if(a&&$("#project-grid")){e.preventDefault();filter=a.dataset.related;expanded=true;renderProjects()}});
 const menu=$("#menu"),nav=$("#navlinks"),profile=$("#profile-menu");
 if(profile){document.addEventListener("click",e=>{if(!profile.contains(e.target))profile.open=false});document.addEventListener("keydown",e=>{if(e.key==="Escape"&&profile.open){profile.open=false;profile.querySelector("summary").focus()}})}
 function closeMenu(){if(profile)profile.open=false;nav.classList.remove("open");menu.setAttribute("aria-expanded","false")}
