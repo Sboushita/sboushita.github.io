@@ -46,10 +46,10 @@ function showCareerLogo(wrap,img){
 }
 
 function logos(){
- const targets=[...$$("[data-org]").map(el=>[el.dataset.org,el.querySelector(".org")]),...$$(".degree").map(el=>[el.querySelector("h3+p")?.textContent,el.querySelector("h3")])];
+ const targets=[...$$("[data-org]").map(el=>[el.dataset.org,el.querySelector(".org")]),...$$(".degree").map(el=>[el.querySelector(".degree-school, h3+p")?.textContent,el.querySelector("h3")])];
  targets.forEach(([name,anchor])=>{
   if(!anchor||!orgLogos[name])return;
-  const slot=anchor.closest(".career-summary")?.querySelector(".career-logo");
+  const slot=anchor.closest(".career-summary, .degree")?.querySelector(".career-logo, .degree-logo");
   if((slot??anchor.parentElement).querySelector(".org-logo-wrap"))return;
   const wrap=document.createElement("span");wrap.className="org-logo-wrap";wrap.hidden=true;
   const img=new Image();img.className="org-logo";img.alt="";img.decoding="async";img.referrerPolicy="no-referrer";
@@ -107,7 +107,7 @@ if($("#bio"))$("#bio").innerHTML=portfolio.bio[lang].map(s=>"<p>"+esc(s)+"</p>")
 if($("#career"))$("#career").innerHTML=portfolio.experiences.map(e=>'<details data-org="'+esc(e[0])+'" '+(opened.has(e[0])?"open":"")+'><summary class="career-summary"><span class="career-logo" aria-hidden="true"></span><span class="career-heading"><span class="org">'+esc(e[0])+'</span><span class="career-meta"><span class="role">'+esc(e[2][i])+'</span><small class="career-date">'+esc(e[1][i])+'</small></span></span><span class="toggle" aria-hidden="true"></span></summary><div class="career-content">'+list(e[3+i])+tags(e[5])+'</div></details>').join("");
 $$("[data-org]").forEach(el=>el.addEventListener("toggle",()=>el.open?opened.add(el.dataset.org):opened.delete(el.dataset.org)));
 if($("#athletic-list"))$("#athletic-list").innerHTML=portfolio.athletic[lang].map(s=>"<li>"+esc(s)+"</li>").join("");
-if($("#degrees"))$("#degrees").innerHTML=portfolio.degrees.map(d=>'<article class="degree"><div><small>'+esc(d[0])+'</small><small>'+esc(Array.isArray(d[1])?d[1][i]:d[1])+'</small></div><div><h3>'+esc(d[3][i])+'</h3><p>'+esc(d[2])+'</p>'+tags(d[4].split(" · "))+'</div></article>').join("");
+if($("#degrees"))$("#degrees").innerHTML=portfolio.degrees.map(d=>'<article class="degree"><div class="degree-logo" aria-hidden="true"></div><div class="degree-heading"><div class="degree-title"><h3>'+esc(d[3][i])+'</h3><small class="degree-date">'+esc(d[0])+'</small></div><p class="degree-school">'+esc(d[2])+'</p><small class="degree-place">'+esc(Array.isArray(d[1])?d[1][i]:d[1])+'</small>'+tags(d[4].split(" · "))+'</div></article>').join("");
 if($("#skills"))$("#skills").innerHTML=portfolio.skills.map((s,n)=>'<article class="skill"><small>0'+(n+1)+'</small><h3>'+esc(i ? s[0] : (s[5] ?? s[0]))+'</h3><p>'+esc(s[1+i])+'</p>'+tags(i ? s[3] : (s[6] ?? s[3]))+'<a href="projects.html?filter='+s[4]+'" data-related="'+s[4]+'">'+esc(t.related)+'</a></article>').join("");
 if($("#cross-skills"))$("#cross-skills").innerHTML=(i ? portfolio.cross : (portfolio.crossFr ?? portfolio.cross)).map(s=>"<span>"+esc(s)+"</span>").join("");
 renderProjects();
