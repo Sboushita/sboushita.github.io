@@ -10,6 +10,49 @@
 <link rel="stylesheet" href="css/style.css?v=11">
 <script src="js/translations.js?v=3" defer></script>
 <script src="js/main.js?v=12" defer></script>
+<style>
+body[data-page="projects"] .project-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(14px, 2vw, 24px);
+  align-items: start;
+}
+body[data-page="projects"] .project-card:nth-child(n) {
+  grid-column: auto;
+  border-top: 2px solid var(--accent-line);
+  border-radius: 12px;
+}
+body[data-page="projects"] .project-cover:not(.has-photo) {
+  display: none;
+}
+body[data-page="projects"] .project-cover.has-photo {
+  min-height: 0;
+  aspect-ratio: 16 / 7;
+}
+body[data-page="projects"] .project-body {
+  min-height: 13rem;
+  padding: clamp(18px, 2vw, 26px);
+  gap: 10px;
+}
+body[data-page="projects"] .project-body > small {
+  color: var(--accent);
+}
+body[data-page="projects"] .project-body > p {
+  margin: 0 0 8px;
+}
+@media (max-width: 1000px) {
+  body[data-page="projects"] .project-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 600px) {
+  body[data-page="projects"] .project-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  body[data-page="projects"] .project-body {
+    min-height: 0;
+  }
+}
+</style>
 </head>
 <body data-page="projects">
 <a class="skip" href="#content" data-t="skip">Aller au contenu</a>
